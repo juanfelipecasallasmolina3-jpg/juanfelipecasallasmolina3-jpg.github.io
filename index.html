@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El Golazo del Tartamudo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: url('james.jpg') no-repeat center center;
+            background-size: cover;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #f1c40f;
+            text-align: center;
+            padding: 1em;
+            border-bottom: 3px solid gold;
+        }
+
+        header p {
+            color: #ffffff;
+        }
+
+        nav {
+            background-color: #444;
+            overflow: hidden;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background-color: #575757;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .main-content, .game-section, .form-section, .credits-section {
+            padding: 20px;
+            margin-top: 20px;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 8px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        img {
+            max-width: 400px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.6);
+        }
+
+        .videos-container video {
+            width: 350px;
+            height: 500px;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.6);
+            background: black;
+        }
+
+        /* === JUEGO === */
+        #game-container {
+            position: relative;
+            width: 700px;
+            height: 400px;
+            margin: 20px auto;
+            background-color: transparent;
+            background-image: none;
+            border: 6px solid #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .goalkeeper {
+            position: absolute;
+            bottom: 150px;
+            width: 120px;
+            transition: left 0.5s;
+        }
+
+        .ball {
+            position: absolute;
+            width: 50px;
+            bottom: 30px;
+            left: 325px;
+            transition: left 0.5s, bottom 0.5s;
+        }
+
+        .james {
+            position: absolute;
+            bottom: 0;
+            left: 100px;
+            width: 120px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .goal-structure {
+            position: absolute;
+            top: 0;
+            left: 100px;
+            width: 500px;
+            height: 200px;
+            border: 5px solid white;
+            border-bottom: none;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        /* === FORMULARIO === */
+        .formulario-container {
+            background-color: rgba(0,0,0,0.7);
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .formulario-container h2 {
+            text-align: center;
+            color: #f1c40f;
+            margin-bottom: 20px;
+        }
+
+        .formulario-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .formulario-container input,
+        .formulario-container select,
+        .formulario-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .formulario-container button {
+            background-color: #f1c40f;
+            color: black;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .formulario-container button:hover {
+            background-color: #d4ac0d;
+        }
+
+        /* === Créditos === */
+        .credits-section {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            color: #fff;
+            text-align: left;
+            max-width: 800px;
+            margin: 30px auto;
+            border-radius: 8px;
+        }
+
+        .credits-section h2 {
+            color: #f1c40f;
+            text-align: center;
+        }
+
+        /* Small screens */
+        @media (max-width: 800px) {
+            .main-content, .game-section, .form-section, .credits-section {
+                padding: 15px;
+                margin: 10px;
+            }
+            #game-container {
+                width: 100%;
+                height: 320px;
+            }
+            .videos-container video {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>El Golazo del Tartamudo</h1>
+    <p>El momento de James Rodríguez</p>
+</header>
+
+<!-- Botones para navegar entre las secciones -->
+<nav>
+    <a onclick="showSection('main')">Información</a>
+    <a onclick="showSection('game')">Jugar</a>
+    <a onclick="showSection('form')">Formulario</a>
+    <a onclick="showSection('credits')">Créditos</a>
+</nav>
+
+<!-- SECCIÓN DE INFORMACIÓN -->
+<div id="main" class="content-section main-content">
+    <h2 id="partido">Partido</h2>
+    <p>Este partido fue el primer enfrentamiento de cuartos de final para Colombia en una Copa del Mundo. 
+    El equipo colombiano llegaba con una excelente campaña en la fase de grupos, con tres victorias en 
+    tres partidos y el liderazgo de James Rodríguez. Mientras tanto, Uruguay venía de una fase de grupos 
+    algo complicada, pero logró avanzar gracias a sus victorias ante Italia y Costa Rica. La principal baja 
+    para Uruguay era Luis Suárez, quien fue suspendido por su mordisco a Giorgio Chiellini en el partido 
+    contra Italia. Esto dejó a Uruguay sin su máximo goleador, lo que puso más presión sobre figuras como 
+    Edinson Cavani y el capitán Diego Godín.</p>
+
+    <div class="section-img">
+        <img src="Imagen 4.jpg" alt="Imagen del partido"/>
+    </div>
+
+    <h2 id="Momentos">El Suceso</h2>
+    <p>El tiempo se detuvo en el estadio Maracaná. En un instante, el balón se elevó en el aire, una esfera blanca que buscaba su destino. James Rodríguez, en una danza sublime, controló el esférico con el pecho, suavemente, como si lo arrullara. Fue un suspiro, un instante de quietud antes de la tormenta.</p>
+    <p>El mundo contuvo el aliento. En ese segundo mágico, el balón bajó y James lo esperó. Giró su cuerpo y con la pierna izquierda, la misma que miles de veces lo ha defendido, le pegó. La esfera salió disparada como un cohete, un trazo perfecto que rompió el aire y se metió al arco. El portero solo lo vio pasar. El gol fue una pintura, una obra de arte fugaz que se dibujó en el lienzo del césped. El rugido del público fue un trueno que anunció la gloria de un país entero.</p>
+    <div class="section-img">
+        <img src="imagen 2.jpg" alt="Imagen del partido">
+    </div>
+
+    <h2 id="Trofeo">Lo que se Gano</h2>
+    <p>Aquel gol, más que un simple tanto, fue una llave que abrió las puertas de la gloria para James Rodríguez. Con ese remate poético, el futbolista colombiano no solo marcó el segundo gol del partido contra Uruguay en el Mundial de Brasil 2014, sino que también se consagró como el autor del Mejor Gol del Torneo.</p>
+    <p>La FIFA, en una votación donde participaron millones de personas en todo el mundo, le otorgó el codiciado premio Puskás. La distinción reconoce el gol más espectacular del año. James se unió así a una selecta lista de leyendas que han recibido este galardón.</p>
+    <div class="section-img">
+        <img src="imagen 3.jpg" alt="Imagen del trofeo">
+    </div>
+
+    <div class="section-img">
+        <img src="https://via.placeholder.com/400x300?text=Competiciones+Futbol" alt="">
+    </div>
+
+<div class="videos-container" style="display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-top:20px;">
+    <video src="FUTBOL.mp4" controls style="width:280px; height:auto; border-radius:10px;"></video>
+    <video src="james gol.mp4" controls style="width:280px; height:auto; border-radius:10px;"></video>
+    <video src="JAJAJAMES.mp4" controls style="width:280px; height:auto; border-radius:10px;"></video>
+</div>
+</div>
+
+<!-- SECCIÓN DEL JUEGO -->
+<div id="game" class="content-section game-section">
+    <h1 style="text-align:center; margin-top: 40px;">James Rodríguez vs Fernando Muslera</h1>
+    <div id="instructions" style="max-width: 700px; margin: 0 auto 20px auto; background-color: rgba(255,255,255,0.9); color: #000; padding: 10px; border-radius: 10px; font-size: 16px;">
+        <strong>¿Cómo jugar?</strong><br>
+        James Rodríguez se prepara para patear un penal contra Fernando Muslera. Elige una dirección (Izquierda, Centro, Derecha) y observa si anotas un gol o si el arquero lo ataja. ¡Buena suerte!
+    </div>
+    <div id="game-container">
+        <div class="goal-structure"></div>
+
+        <!-- Muslera -->
+        <img src="tapada muslera.jpg" class="goalkeeper" id="goalkeeper" alt="Muslera">
+
+        <!-- Balón -->
+        <img src="Balon.png" class="ball" id="ball" alt="Balón">
+
+        <!-- James Rodríguez -->
+        <img src="penal james.jpg" class="james" alt="James Rodríguez">
+    </div>
+
+    <div class="buttons">
+        <button onclick="shoot('left')">Izquierda</button>
+        <button onclick="shoot('center')">Centro</button>
+        <button onclick="shoot('right')">Derecha</button>
+    </div>
+
+    <div id="result"></div>
+
+    <!-- Sonidos -->
+    <audio id="audioGol" src="audio gol.mp4"></audio>
+    <audio id="audioAtajada" src="audio tapada.mp4"></audio>
+</div>
+
+<!-- SECCIÓN DEL FORMULARIO -->
+<div id="form" class="content-section form-section">
+    <div class="formulario-container">
+        <h2>Déjanos tu mensaje</h2>
+        <form action="#" method="post">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" required>
+
+            <label for="municipio">Municipio donde se ubica</label>
+            <select id="municipio" name="municipio" required>
+                <option value="">Seleccione un municipio</option>
+                <option>Bogotá</option>
+                <option>Medellín</option>
+                <option>Cali</option>
+                <option>Barranquilla</option>
+                <option>Cartagena</option>
+                <option>Cúcuta</option>
+                <option>Pereira</option>
+                <option>Santa Marta</option>
+                <option>Bucaramanga</option>
+                <option>Manizales</option>
+                <option>Villavicencio</option>
+                <option>Neiva</option>
+                <option>Ibague</option>
+                <option>Valledupar</option>
+                <option>Popayán</option>
+            </select>
+
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo" required>
+                <option value="">Seleccione una opción</option>
+                <option>Hombre</option>
+                <option>Mujer</option>
+                <option>No binario</option>
+                <option>Transformer</option>
+            </select>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpiar</button>
+        </form>
+    </div>
+</div>
+
+<!-- SECCIÓN DE CREDITOS -->
+<div id="credits" class="content-section credits-section">
+    <h2>Créditos</h2>
+
+    <h3>- Utilización de contenido -</h3>
+    <ul>
+        <li>Imágenes: sacadas de Google Imágenes</li>
+        <li>Primer video: @elefutbol</li>
+        <li>Segundo video: @kevin2506c</li>
+        <li>Tercer video: @laselecolombia10</li>
+        <li>(videos extraído en la plataforma de TikTok)</li>
+        <li>Creador de contenido: Chat GPT</li>
+    </ul>
+
+    <h3>- Autores -</h3>
+    <ul>
+        <li>Juan Felipe Casallas Molina</li>
+        <li>Yeison Andrés Ruiz</li>
+        <li>Kevin Vega</li>
+    </ul>
+
+    <h3>- Asunto -</h3>
+    <ul>
+        <li>Trabajo Estudiantil</li>
+        <li>Reconocer ese bello momento</li>
+    </ul>
+</div>
+
+<footer style="text-align:center; padding:20px; color:#fff;">
+    &copy; Proyecto Estudiantil
+</footer>
+
+<script>
+    // Navegación entre secciones (f222 behavior)
+    function showSection(id) {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.style.display = 'none');
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'block';
+        // scroll to top of content
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mostrar sección principal al cargar (f222 debe ir primero)
+    document.addEventListener('DOMContentLoaded', function() {
+        showSection('main');
+    });
+
+    // Código del juego (del archivo juegos.html)
+    function shoot(direction) {
+      const ball = document.getElementById('ball');
+      const goalkeeper = document.getElementById('goalkeeper');
+      const result = document.getElementById('result');
+      const audioGol = document.getElementById('audioGol');
+      const audioAtajada = document.getElementById('audioAtajada');
+
+      // Reset
+      ball.style.bottom = '30px';
+      result.textContent = '';
+
+      // Posiciones
+      const positions = {
+        left: 180,
+        center: 325,
+        right: 470
+      };
+
+      // Mover balón
+      ball.style.left = positions[direction] + 'px';
+      ball.style.bottom = '180px';
+
+      // Movimiento aleatorio del arquero
+      const keeperChoices = ['left', 'center', 'right'];
+      const keeperDirection = keeperChoices[Math.floor(Math.random() * 3)];
+      goalkeeper.style.left = positions[keeperDirection] + 'px';
+
+      // Resultado
+      setTimeout(() => {
+        if (direction === keeperDirection) {
+          result.textContent = "¡Atajada de Muslera!";
+          result.style.color = "red";
+          if (audioAtajada) audioAtajada.play();
+        } else {
+          result.textContent = "¡Gol de James Rodríguez!";
+          result.style.color = "lime";
+          if (audioGol) audioGol.play();
+        }
+      }, 600);
+    }
+</script>
+
+</body>
+</html>
